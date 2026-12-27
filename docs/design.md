@@ -2,22 +2,19 @@
 
 The numbers are the show. An effect stays only if it helps the player understand the result.
 
-## Effects we will use
+| Effect           | Where                         | Why                                |
+| ---------------- | ----------------------------- | ---------------------------------- |
+| OLED black       | Whole app                     | Makes the profit figures stand out |
+| Bento grid       | Dashboard and results         | Shows related answers side by side |
+| Spring motion    | Cards, bars and slider thumbs | Makes changes easy to follow       |
+| Animated numbers | Profit figures                | Shows how much a result changed    |
+| Skeleton loading | While waiting for the engine  | Avoids a blank screen              |
 
-| Effect                        | Where                        | Why                                |
-| ----------------------------- | ---------------------------- | ---------------------------------- |
-| OLED black                    | Whole app                    | Makes the profit figures stand out |
-| Bento grid                    | Game screen                  | Shows five areas at a glance       |
-| Negative space                | Whole app                    | Keeps attention on one decision    |
-| Spring physics                | Sliders and result bars      | Makes budget changes feel direct   |
-| Micro-interactions            | Buttons and sliders          | Confirms every action              |
-| Kinetic typography            | Final profit reveal          | Builds one memorable moment        |
-| Skeleton loading              | While the simulation runs    | Avoids a blank screen              |
-| Aurora gradient (very subtle) | Behind the final result only | Marks the end of the game          |
+All motion stops when the `prefers-reduced-motion` setting is on.
 
-All motion respects the `prefers-reduced-motion` setting.
+**Color:** each strategy keeps one color everywhere: orange for you, blue for the Compass, green for max leads. The three were checked for color-blind readers, and every one also has a text label.
 
-## Effects we will not use
+## Left out on purpose
 
 - **Fake purchase popups, fake visitor counts and exit warnings:** they mislead people.
 - **3D objects, fluid, particles, glitch and liquid metal:** they slow the demo and distract from the numbers.

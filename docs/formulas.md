@@ -1,6 +1,6 @@
 # Formulas
 
-Everything here runs on synthetic data. Run the experiment with `npm run compare`.
+Everything here runs on synthetic data. `npm run compare` prints the experiment, and the **Why?** buttons on the dashboard show these formulas with real numbers filled in.
 
 ## Planning (`scoring.py`)
 
@@ -25,6 +25,8 @@ Example: 100 leads × 40% × 25% = 10 jobs. At $4,000 per job that is $40,000 wi
 The Compass hands out the budget in $100 steps. Each step goes to the area where it adds the most profit. Because extra dollars never become more valuable within an area, this finds the best split possible in $100 steps. A test confirms it by trying every split.
 
 **When it stops.** It stops when $1 more is expected to bring back less than $1.20 of job profit. $1.00 is break-even, and $0.20 is a buffer for uncertain estimates. The rest stays unspent.
+
+This rule plans for an average month. In slow months crews have room, so leads beyond the "full" point would still have earned something. That is why the Compass can stop too early: at $15,000 an equal split earns more.
 
 **Max leads strategy.** The same method and the same estimates, but each step goes where it adds the most leads, and the whole budget is spent.
 
