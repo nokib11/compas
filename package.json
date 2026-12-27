@@ -12,7 +12,7 @@
     "setup": "npm install && node scripts/engine.mjs setup",
     "dev": "concurrently --kill-others --names web,engine \"npm:dev:web\" \"npm:dev:engine\"",
     "dev:web": "npm run dev --workspace web",
-    "dev:engine": "node scripts/engine.mjs uvicorn profit_compass.api:app --reload --reload-dir src --port 8000",
+    "dev:engine": "node scripts/engine.mjs uvicorn profit_compass.api:app --reload --reload-dir src --port 8310",
     "compare": "node scripts/engine.mjs profit_compass.comparison",
     "build": "npm run build --workspace web",
     "check": "concurrently --group \"npm:check:*\"",
@@ -21,7 +21,15 @@
     "check:engine-lint": "node scripts/engine.mjs ruff check . && node scripts/engine.mjs ruff format --check .",
     "check:engine-types": "node scripts/engine.mjs mypy",
     "check:engine-tests": "node scripts/engine.mjs pytest",
-    "format": "prettier --write . && node scripts/engine.mjs ruff format ."
+    "format": "prettier --write . && node scripts/engine.mjs ruff format .",
+    "check:web-tests": "npm run test --workspace web",
+    "test": "concurrently --group \"npm:check:*-tests\"",
+    "lint": "npm run lint --workspace web && npm run check:engine-lint",
+    "typecheck": "npm run typecheck --workspace web && npm run check:engine-types",
+    "test:e2e": "npm run test:e2e --workspace web",
+    "gen:types": "node scripts/engine.mjs profit_compass.api | npx --yes openapi-typescript@7.13.0 -o apps/web/src/types/api.ts && prettier --write apps/web/src/types/api.ts",
+    "demo": "npm run build && concurrently --kill-others --names web,engine \"npm run start --workspace web\" \"npm:start:engine\"",
+    "start:engine": "node scripts/engine.mjs uvicorn profit_compass.api:app --port 8310"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",

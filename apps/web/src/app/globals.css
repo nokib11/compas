@@ -3,11 +3,104 @@
 /* Design tokens. See docs/design.md. */
 @theme {
   --color-canvas: #000000;
-  --color-ink: #f5f5f4;
-  --color-muted: #a8a29e;
+  --color-card: #111111;
+  --color-raised: #1c1c1c;
+  --color-line: #2e2e2e;
+  --color-ink: #f2f2f2;
+  --color-muted: #a3a3a3;
+
+  /* One fixed color per strategy. Checked for color-blind readers on the card color. */
+  --color-you: #e76624;
+  --color-compass: #338ced;
+  --color-leads: #00a888;
+
+  --font-sans: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --ease-spring: linear(0, 0.36 12%, 0.86 27%, 1.06 40%, 1.07 48%, 1.01 65%, 0.995 80%, 1);
+  --animate-rise: rise 0.7s var(--ease-spring) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+html {
+  color-scheme: dark;
 }
 
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Bars grow and shrink with a spring when their size changes. */
+.spring {
+  transition:
+    width 0.7s var(--ease-spring),
+    height 0.7s var(--ease-spring);
+}
+
+input[type="range"] {
+  appearance: none;
+  height: 28px;
+  width: 100%;
+  background: transparent;
+  cursor: grab;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--color-you) var(--filled),
+    var(--color-line) var(--filled)
+  );
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--color-you) var(--filled),
+    var(--color-line) var(--filled)
+  );
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transition: transform 0.3s var(--ease-spring);
+}
+input[type="range"]::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
