@@ -1,0 +1,32 @@
+{
+  "name": "profit-compass",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "npm install && node scripts/engine.mjs setup",
+    "dev": "concurrently --kill-others --names web,engine \"npm:dev:web\" \"npm:dev:engine\"",
+    "dev:web": "npm run dev --workspace web",
+    "dev:engine": "node scripts/engine.mjs uvicorn profit_compass.api:app --reload --reload-dir src --port 8000",
+    "build": "npm run build --workspace web",
+    "check": "concurrently --group \"npm:check:*\"",
+    "check:format": "prettier --check .",
+    "check:web": "npm run lint --workspace web && npm run typecheck --workspace web",
+    "check:engine-lint": "node scripts/engine.mjs ruff check . && node scripts/engine.mjs ruff format --check .",
+    "check:engine-types": "node scripts/engine.mjs mypy",
+    "check:engine-tests": "node scripts/engine.mjs pytest",
+    "format": "prettier --write . && node scripts/engine.mjs ruff format ."
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3"
+  },
+  "prettier": {
+    "printWidth": 100
+  }
+}
