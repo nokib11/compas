@@ -21,3 +21,9 @@ __pycache__/
 # Test output
 test-results/
 playwright-report/
+
+# Hosting
+.vercel/
+
+.vercel
+.env*

@@ -4,6 +4,8 @@
 
 **Where should a contractor's next ad dollar go to earn the most profit, on jobs the crews can actually do?**
 
+**[Try the live demo](https://profit-compass-smoky.vercel.app)**
+
 Profit Compass splits a monthly ad budget across five areas using statistics, diminishing returns and crew capacity limits. In **Beat the Compass**, you split the same budget yourself, and 1,000 simulated months show who earns more.
 
 ![The game: five areas with sliders](docs/screenshots/play.png)
