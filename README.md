@@ -4,7 +4,7 @@
 
 Profit Compass asks one question for a home service contractor: **where should the next ad dollar go to earn the most profit, on jobs the crews can actually take?**
 
-**Status:** repository base only. The profit engine and the "Beat the Compass" game are not built yet.
+**Status:** the profit engine works and is tested. The "Beat the Compass" game is not built yet.
 
 ## Structure
 
@@ -23,5 +23,6 @@ Requires Node.js 22+ and Python 3.12+.
 ```bash
 npm run setup   # install everything
 npm run dev     # web on http://localhost:3000, engine on http://localhost:8000
+npm run compare # run the strategy comparison
 npm run check   # format, lint, types and tests
 ```

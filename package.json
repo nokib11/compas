@@ -13,6 +13,7 @@
     "dev": "concurrently --kill-others --names web,engine \"npm:dev:web\" \"npm:dev:engine\"",
     "dev:web": "npm run dev --workspace web",
     "dev:engine": "node scripts/engine.mjs uvicorn profit_compass.api:app --reload --reload-dir src --port 8000",
+    "compare": "node scripts/engine.mjs profit_compass.comparison",
     "build": "npm run build --workspace web",
     "check": "concurrently --group \"npm:check:*\"",
     "check:format": "prettier --check .",
