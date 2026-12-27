@@ -10,15 +10,15 @@ from dataclasses import dataclass
 import numpy as np
 
 from profit_compass.allocator import Split, allocate_for_leads, allocate_for_profit
-from profit_compass.config import BUDGET, HISTORY_MONTHS, SEED, SIMULATED_MONTHS, TRUE_AREAS, Area
-from profit_compass.history import estimate_area, generate_history
+from profit_compass.config import SEED, TRUE_AREAS, Area
 from profit_compass.scoring import area_profit
-from profit_compass.simulator import Floats, Market
+from profit_compass.simulator import Floats
+from profit_compass.world import build_world
 
 
 @dataclass(frozen=True)
 class Comparison:
-    """The Compass against one rival. Differences are Compass profit minus rival profit."""
+    """One strategy against a rival. Differences are its profit minus the rival's profit."""
 
     mean_difference: float
     win_rate: float
@@ -26,14 +26,14 @@ class Comparison:
     losing_months: int
     average_loss: float  # average difference in the losing months, 0 if there are none
     worst_difference: float
-    loss_causes: dict[str, int]  # losing months, by the area where the Compass fell furthest behind
+    loss_causes: dict[str, int]  # losing months, by the area where it fell furthest behind
 
 
-def compare(compass: Floats, rival: Floats, area_names: Sequence[str]) -> Comparison:
+def compare(ours: Floats, rival: Floats, area_names: Sequence[str]) -> Comparison:
     """Compare two profit tables (month by area) from the same Market."""
-    if compass.shape != rival.shape:
+    if ours.shape != rival.shape:
         raise ValueError("both strategies must be run on the same months and areas")
-    by_area = compass - rival
+    by_area = ours - rival
     difference = by_area.sum(axis=1)
     lost = difference < 0
     causes = Counter(area_names[i] for i in by_area[lost].argmin(axis=1))
@@ -57,12 +57,10 @@ def check_split(split: Sequence[int], areas: Sequence[Area], budget: int) -> Spl
     return tuple(split)
 
 
-def report(user_split: Sequence[int], budget: int = BUDGET, seed: int = SEED) -> str:
+def report(user_split: Sequence[int], budget: int, seed: int = SEED) -> str:
     """Run the full experiment and return a plain-text report."""
-    history_rng, market_rng = np.random.default_rng(seed).spawn(2)
-    history = generate_history(TRUE_AREAS, HISTORY_MONTHS, history_rng)
-    beliefs = [estimate_area(h) for h in history]
-    market = Market(TRUE_AREAS, SIMULATED_MONTHS, market_rng)
+    world = build_world(seed)
+    beliefs, market = world.beliefs, world.market
     names = [a.name for a in TRUE_AREAS]
     splits = {
         "Compass": allocate_for_profit(beliefs, budget),
@@ -101,4 +99,6 @@ def report(user_split: Sequence[int], budget: int = BUDGET, seed: int = SEED) ->
 
 
 if __name__ == "__main__":
-    print(report(user_split=[BUDGET // len(TRUE_AREAS)] * len(TRUE_AREAS)))
+    for amount in (10_000, 15_000):
+        equal_split = [amount // len(TRUE_AREAS)] * len(TRUE_AREAS)
+        print(report(equal_split, amount), end="\n\n\n")

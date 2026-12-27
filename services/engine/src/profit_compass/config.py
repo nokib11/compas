@@ -8,6 +8,8 @@ from dataclasses import dataclass
 
 SEED = 2027
 BUDGET = 10_000
+BUDGET_CHOICES = (5_000, 10_000, 15_000)
+MAX_BUDGET = 100_000
 STEP = 100
 
 # Fund the next step only if each extra dollar is expected to bring back at least this much job
@@ -47,4 +49,19 @@ TRUE_AREAS = (
     Area("Katy", 90, 40, 0.35, 0.30, 3_900, 5),
     Area("The Woodlands", 60, 50, 0.33, 0.32, 5_000, 4),
     Area("Pearland", 100, 35, 0.34, 0.27, 3_100, 5),
+)
+
+LIMITATIONS = (
+    "All data is synthetic. The results show that the method works in this simulation, not that it "
+    "would earn the same for a real contractor.",
+    "The five areas were designed so that the most leads and the most profit are in different "
+    "places. That favours the Compass, so its win rate here is not typical.",
+    "The Compass learns from only six noisy months. Its estimates can be well off, and its "
+    "predictions are usually too high.",
+    "The Compass plans for an average month. Real months go up and down, so it can stop spending "
+    "too early. With a large budget, a simple equal split can earn more.",
+    "The simulator uses a different lead curve and true rates the Compass never sees. Both still "
+    "assume that extra spend brings fewer and fewer leads, and that crew capacity is a hard limit.",
+    "Real use would need verified job costs and crew capacity, and a controlled test across areas "
+    "before moving any budget.",
 )

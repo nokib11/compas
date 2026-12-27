@@ -40,7 +40,7 @@ def test_bad_user_splits_are_rejected(split: list[int]) -> None:
 
 
 def test_report_is_repeatable_and_labelled_synthetic() -> None:
-    first = report([2_000] * 5)
+    first = report([2_000] * 5, 10_000)
 
-    assert first == report([2_000] * 5)
+    assert first == report([2_000] * 5, 10_000)
     assert first.startswith("SYNTHETIC DATA")

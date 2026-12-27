@@ -26,6 +26,10 @@ class AreaHistory:
     market_size_guess: float
     crew_capacity: int
 
+    @property
+    def average_spend(self) -> float:
+        return sum(self.spends) / len(self.spends)
+
 
 def generate_history(
     areas: Sequence[Area], months: int, rng: np.random.Generator
